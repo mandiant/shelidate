@@ -31,8 +31,12 @@ import (
 var shelidate []byte
 
 func inetaton(host string) uint32 {
+	ip := net.ParseIP(host)
+	if ip == nil {
+		return 0
+	}
 	res := big.NewInt(0)
-	res.SetBytes(net.ParseIP(host).To4())
+	res.SetBytes(ip.To4())
 	return uint32(res.Uint64())
 }
 
