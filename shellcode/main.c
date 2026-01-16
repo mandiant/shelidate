@@ -146,7 +146,7 @@ wchar_t* mywcsistr(wchar_t* string, wchar_t* substring)
 
         if (*string != *b && *string != (*b ^ 0x20))
         {
-            *string++;
+            string++;
             continue;
         }
         a = string;
@@ -158,8 +158,8 @@ wchar_t* mywcsistr(wchar_t* string, wchar_t* substring)
                 break;
             }
 
-            *a++;
-            *b++;
+            string++;
+            b++;
 
             if (*b == 0)
             {
@@ -167,7 +167,7 @@ wchar_t* mywcsistr(wchar_t* string, wchar_t* substring)
             }
         }
 
-        *string++;
+        string++;
     }
     return NULL;
 }

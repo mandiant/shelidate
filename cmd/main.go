@@ -32,7 +32,7 @@ import (
 
 var address = flag.String("address", "127.0.0.1:1337", "shellcode listener address")
 var command = flag.String("command", "", "command to execute while listening, use {{.Shellcode}} to substitute the shellcode file")
-var timeout = flag.String("timeout", "30s", "timeout duration (only used if commmand is specified)")
+var timeout = flag.String("timeout", "30s", "timeout duration (only used if command is specified)")
 
 type Variables struct {
 	Shellcode string
@@ -70,7 +70,7 @@ func main() {
 	if *command != "" {
 		tmpl, err := template.New("command").Parse(*command)
 		if err != nil {
-			log.Fatalf("failed to template provided command - command: %v - error: %v", command, err)
+			log.Fatalf("failed to template provided command - command: %v - error: %v", *command, err)
 		}
 
 		var buf bytes.Buffer
@@ -80,7 +80,7 @@ func main() {
 				Shellcode: shellcode.Path,
 			},
 		); err != nil {
-			log.Fatalf("failed to template provided command - command: %v - error: %v", command, err)
+			log.Fatalf("failed to template provided command - command: %v - error: %v", *command, err)
 		}
 
 		cmd = buf.String()
@@ -125,7 +125,11 @@ func main() {
 
 	if cmd != "" {
 		log.Printf("running the command: %v", cmd)
-		if err := exec.CommandContext(ctx, "C:\\Windows\\System32\\cmd.exe", "/c", cmd).Run(); err != nil {
+		shell := os.Getenv("COMSPEC")
+		if shell == "" {
+			shell = "cmd.exe"
+		}
+		if err := exec.CommandContext(ctx, shell, "/c", cmd).Run(); err != nil {
 			log.Fatalf("command failed to run: %v", err)
 		}
 	}
