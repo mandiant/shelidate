@@ -87,11 +87,7 @@ To rebuild the shellcode (`shelidate.bin`), you need [MinGW-w64](https://www.min
    objcopy -O binary --only-section=.text shelidate.exe shelidate.bin
    ```
 
----
 
-## 📄 License
-
-This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for details.
 
 ## 🤝 Contributing
 
